@@ -1,5 +1,5 @@
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 
 import {
   View,
@@ -8,185 +8,169 @@ import {
   TouchableOpacity,
   ScrollView,
   ActivityIndicator,
-  Switch,
 } from 'react-native';
-
-import AsyncStorage from '@react-native-async-storage/async-storage';
 
 import RecipeCard from '../components/RecipeCard';
 import RecipeDetails from './RecipeDetails';
 
-// dom
-const API_URL = 'http://192.168.33.6:3000/api/chat';
-//uczelnia 111 5.0
-//const API_URL = 'http://192.168.50.208:3000/api/chat';
-//hotspot
-//const API_URL = 'http://10.105.44.199:3000/api/chat';
+import { requestRecipes } from '../services/recipeRequests';
 
-const STORAGE_KEY = '@PrzepisyApp:fridge';
-
-// Parsowanie odpowiedzi Gemini
-function parseRecipes(response) {
-  // Usuwamy znaczniki Markdown
-  let cleanedResponse = response.trim();
-
-  cleanedResponse = cleanedResponse
-    .replace(/^```(?:json)?\s*/i, '')
-    .replace(/\s*```$/, '')
-    .trim();
-
-  let parsed;
-
-  try {
-    parsed = JSON.parse(cleanedResponse);
-  } catch (error) {
-    // Próba znalezienia JSON wewnątrz dodatkowego tekstu
-    const firstArray = cleanedResponse.indexOf('[');
-    const firstObject = cleanedResponse.indexOf('{');
-
-    let start;
-
-    if (firstArray === -1) {
-      start = firstObject;
-    } else if (firstObject === -1) {
-      start = firstArray;
-    } else {
-      start = Math.min(firstArray, firstObject);
-    }
-
-    if (start === -1) {
-      throw new Error('Gemini nie zwróciło poprawnego JSON.');
-    }
-
-    const lastArray = cleanedResponse.lastIndexOf(']');
-    const lastObject = cleanedResponse.lastIndexOf('}');
-
-    const end = Math.max(lastArray, lastObject);
-
-    if (end === -1 || end < start) {
-      throw new Error('Nie udało się odczytać JSON.');
-    }
-
-    parsed = JSON.parse(cleanedResponse.substring(start, end + 1));
-  }
-
-  // Pojedynczy obiekt zamieniamy na tablicę
-  if (!Array.isArray(parsed)) {
-    parsed = [parsed];
-  }
-
-  if (parsed.length === 0) {
-    throw new Error('Gemini nie zwróciło żadnych przepisów.');
-  }
-
-  // Sprawdzamy strukturę każdego przepisu
-  parsed.forEach((recipe, index) => {
-    if (
-      !recipe ||
-      typeof recipe !== 'object' ||
-      Array.isArray(recipe) ||
-      typeof recipe.tytuł !== 'string' ||
-      !Array.isArray(recipe.składniki) ||
-      !Array.isArray(recipe['kroki'])
-    ) {
-      throw new Error(`Nieprawidłowa struktura przepisu nr ${index + 1}.`);
-    }
-  });
-
-  return parsed;
-}
-
-function MainRecommend() {
-  const [products, setProducts] = useState('');
+function MainRecommend({ products, isLoading }) {
   const [recipes, setRecipes] = useState([]);
   const [selectedRecipe, setSelectedRecipe] = useState(null);
 
-  const [isLoading, setIsLoading] = useState(true);
   const [isGenerating, setIsGenerating] = useState(false);
   const [error, setError] = useState('');
-  const [standardMode, setStandardMode] = useState(true);
 
-  // Wczytywanie produktów z lodówki
+  // Informacje o odpowiedzi Hydrogen.
+  const [isWaitingForHydrogen, setIsWaitingForHydrogen] = useState(false);
+  const [hydrogenMessage, setHydrogenMessage] = useState('');
+
+  // Identyfikator ostatniej konwersacji.
+  const [conversationId, setConversationId] = useState(null);
+
+  // Kontrola sprawdzania poprzednich zapytań.
+  const stopPollingRef = useRef(null);
+  const requestSequenceRef = useRef(0);
+
+  // Zatrzymanie sprawdzania Hydrogen po odmontowaniu ekranu.
   useEffect(() => {
-    const loadProducts = async () => {
-      try {
-        const savedProducts = await AsyncStorage.getItem(STORAGE_KEY);
-
-        if (savedProducts !== null) {
-          setProducts(savedProducts);
-        }
-      } catch (err) {
-        console.error('Błąd odczytu lodówki:', err);
-        setError('Nie udało się odczytać listy produktów.');
-      } finally {
-        setIsLoading(false);
-      }
+    return () => {
+      stopPollingRef.current?.();
     };
-
-    loadProducts();
   }, []);
 
-  // Wysyłanie zapytania do Gemini
+  // --------------------------------------------------
+  // WYSYŁANIE ZAPYTANIA
+  // --------------------------------------------------
+
   const generateRecipes = async () => {
     if (!products.trim()) {
       setError('Twoja lodówka jest pusta! Najpierw dodaj produkty.');
       return;
     }
 
+    // Zatrzymujemy sprawdzanie poprzedniego zapytania.
+    stopPollingRef.current?.();
+    stopPollingRef.current = null;
+
+    // Nowy identyfikator zapytania w aplikacji.
+    requestSequenceRef.current += 1;
+    const currentRequest = requestSequenceRef.current;
+
     setIsGenerating(true);
     setError('');
     setRecipes([]);
     setSelectedRecipe(null);
 
+    setIsWaitingForHydrogen(false);
+    setHydrogenMessage('');
+
     try {
+      // Pobieramy aktualną listę z propsów.
       const message = products
-    .split('\n')
-    .map(item => item.trim())
-    .filter(item => item.length > 0);
+        .split('\n')
+        .map(item => item.trim())
+        .filter(item => item.length > 0);
 
-      const endpoint = standardMode ? '/api/chat' : '/api/search';
+      const result = await requestRecipes({
+        message,
+        conversationId,
 
-      const apiResponse = await fetch(
-        API_URL.replace('/api/chat', endpoint),
-        {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
+        // Wywoływane, gdy Hydrogen odpowie później.
+        onHydrogenUpdate: hydrogenResult => {
+          if (currentRequest !== requestSequenceRef.current) {
+            return;
+          }
+
+          console.log('Otrzymano późniejszą odpowiedź Hydrogen.');
+
+          setRecipes(hydrogenResult.recipes);
+
+          if (hydrogenResult.conversationId) {
+            setConversationId(hydrogenResult.conversationId);
+          }
+
+          setHydrogenMessage(
+            'Otrzymano odpowiedź Gemini Hydrogen. Przepisy zostały zaktualizowane.',
+          );
         },
-        body: JSON.stringify({
-          message: message,
-        }),
+
+        // Informacja o zakończeniu sprawdzania.
+        onHydrogenFinished: status => {
+          if (currentRequest !== requestSequenceRef.current) {
+            return;
+          }
+
+          setIsWaitingForHydrogen(false);
+
+          if (status === 'error') {
+            setHydrogenMessage(
+              'Hydrogen nie zwrócił odpowiedzi. Pozostawiono przepisy z modelu zapasowego.',
+            );
+          } else if (status === 'connection_error') {
+            setHydrogenMessage(
+              'Nie udało się sprawdzić późniejszej odpowiedzi Hydrogen. Pozostawiono przepisy zapasowe.',
+            );
+          } else if (status === 'timeout') {
+            setHydrogenMessage(
+              'Zakończono oczekiwanie na odpowiedź Hydrogen. Pozostawiono przepisy zapasowe.',
+            );
+          }
+        },
       });
 
-      const data = await apiResponse.json();
-
-      if (!apiResponse.ok) {
-        throw new Error(data.error || 'Błąd komunikacji z serwerem.');
+      // Ignorujemy wynik, jeśli zapytanie zostało zastąpione nowszym.
+      if (currentRequest !== requestSequenceRef.current) {
+        result.stopPolling();
+        return;
       }
 
-      if (typeof data.response !== 'string') {
-        throw new Error('Serwer zwrócił nieprawidłową odpowiedź.');
+      // Wyświetlamy pierwszą odpowiedź.
+      setRecipes(result.recipes);
+
+      if (result.conversationId) {
+        setConversationId(result.conversationId);
       }
 
-      const parsedRecipes = parseRecipes(data.response);
+      // Informacja o fallbacku.
+      if (result.fallbackReason === 'timeout') {
+        setIsWaitingForHydrogen(result.waitingForHydrogen);
 
-      setRecipes(parsedRecipes);
+        if (result.waitingForHydrogen) {
+          setHydrogenMessage(
+            'Wyświetlasz przepisy z modelu zapasowego. Oczekuję jeszcze na odpowiedź Gemini Hydrogen...',
+          );
+        } else {
+          setHydrogenMessage(
+            'Hydrogen zakończył działanie błędem. Pozostawiono przepisy z modelu zapasowego.',
+          );
+        }
+      }
+
+      // Zapamiętujemy funkcję pozwalającą zatrzymać sprawdzanie.
+      stopPollingRef.current = result.stopPolling;
 
     } catch (err) {
-      console.error('Błąd generowania przepisów:', err);
+      console.error('Błąd wyszukiwania przepisów:', err);
 
-      setError(
-        err.message === 'Network request failed'
-          ? 'Nie można połączyć się z serwerem. Sprawdź adres IP i połączenie sieciowe.'
-          : err.message
-      );
+      if (currentRequest === requestSequenceRef.current) {
+        setError(
+          err.message || 'Wystąpił błąd podczas wyszukiwania przepisów.',
+        );
+      }
 
     } finally {
-      setIsGenerating(false);
+      if (currentRequest === requestSequenceRef.current) {
+        setIsGenerating(false);
+      }
     }
   };
 
-  // Wyświetlanie szczegółów wybranego przepisu
+  // --------------------------------------------------
+  // WYŚWIETLANIE SZCZEGÓŁÓW PRZEPISU
+  // --------------------------------------------------
+
   if (selectedRecipe !== null) {
     return (
       <RecipeDetails
@@ -204,31 +188,23 @@ function MainRecommend() {
     );
   }
 
+  // Aktualna lista składników do przekazania kartom przepisów.
+  const fridgeProducts = products
+    .split('\n')
+    .map(item => item.trim())
+    .filter(item => item.length > 0);
+
   return (
     <View style={styles.container}>
-
       <ScrollView
         style={styles.scroll}
         contentContainerStyle={styles.content}
       >
-
-        <View style={styles.titleRow}>
-          <Text style={styles.title}>Przepisy</Text>
-
-          <Switch
-            value={standardMode}
-            onValueChange={setStandardMode}
-            trackColor={{
-              false: '#BDBDBD',
-              true: '#4CAF50',
-            }}
-            thumbColor="#FFFFFF"
-          />
-        </View>
+        <Text style={styles.title}>Przepisy</Text>
 
         <Text style={styles.description}>
-          Wygeneruj propozycje przepisów na podstawie produktów
-          znajdujących się w Twojej lodówce.
+          Znajdź przepisy na podstawie produktów znajdujących się
+          w Twojej lodówce.
         </Text>
 
         <View style={styles.productsContainer}>
@@ -253,7 +229,7 @@ function MainRecommend() {
             <ActivityIndicator color="#FFFFFF" />
           ) : (
             <Text style={styles.buttonText}>
-              {standardMode ? 'Generuj przepisy' : 'Szukaj przepisów'}
+              Znajdź przepisy
             </Text>
           )}
         </TouchableOpacity>
@@ -262,6 +238,22 @@ function MainRecommend() {
           <Text style={styles.error}>
             {error}
           </Text>
+        )}
+
+        {hydrogenMessage !== '' && (
+          <Text style={styles.hydrogenMessage}>
+            {hydrogenMessage}
+          </Text>
+        )}
+
+        {isWaitingForHydrogen && (
+          <View style={styles.waitingContainer}>
+            <ActivityIndicator size="small" color="#4CAF50" />
+
+            <Text style={styles.waitingText}>
+              Oczekiwanie na Gemini Hydrogen...
+            </Text>
+          </View>
         )}
 
         {recipes.length > 0 && (
@@ -274,21 +266,20 @@ function MainRecommend() {
               <RecipeCard
                 key={index}
                 recipe={recipe}
-                fridgeProducts={products
-                  .split('\n')
-                  .map(item => item.trim())
-                  .filter(item => item.length > 0)}
+                fridgeProducts={fridgeProducts}
                 onPress={() => setSelectedRecipe(recipe)}
               />
             ))}
           </View>
         )}
-
       </ScrollView>
-
     </View>
   );
 }
+
+// --------------------------------------------------
+// STYLE
+// --------------------------------------------------
 
 const styles = StyleSheet.create({
   container: {
@@ -316,12 +307,6 @@ const styles = StyleSheet.create({
     fontSize: 26,
     fontWeight: 'bold',
     color: '#222222',
-    marginBottom: 10,
-  },
-  titleRow: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
     marginBottom: 10,
   },
 
@@ -373,6 +358,24 @@ const styles = StyleSheet.create({
     color: '#D32F2F',
     fontSize: 14,
     marginTop: 15,
+  },
+
+  hydrogenMessage: {
+    color: '#666666',
+    fontSize: 13,
+    marginTop: 15,
+  },
+
+  waitingContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginTop: 12,
+  },
+
+  waitingText: {
+    color: '#4CAF50',
+    fontSize: 13,
+    marginLeft: 10,
   },
 
   recipesContainer: {

@@ -1,5 +1,5 @@
 
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import {
   View,
   Text,
@@ -8,44 +8,11 @@ import {
   ActivityIndicator,
 } from 'react-native';
 
-import AsyncStorage from '@react-native-async-storage/async-storage';
-
-const STORAGE_KEY = '@PrzepisyApp:fridge';
-
-function FridgeScreen() {
-  const [products, setProducts] = useState('');
-  const [isLoading, setIsLoading] = useState(true);
-
-  // Wczytywanie zapisanej listy przy otwieraniu ekranu
-  useEffect(() => {
-    const loadProducts = async () => {
-      try {
-        const savedProducts = await AsyncStorage.getItem(STORAGE_KEY);
-
-        if (savedProducts !== null) {
-          setProducts(savedProducts);
-        }
-      } catch (error) {
-        console.error('Błąd wczytywania produktów:', error);
-      } finally {
-        setIsLoading(false);
-      }
-    };
-
-    loadProducts();
-  }, []);
-
-  // Automatyczny zapis po każdej zmianie tekstu
-  const handleTextChange = async (text) => {
-    setProducts(text);
-
-    try {
-      await AsyncStorage.setItem(STORAGE_KEY, text);
-    } catch (error) {
-      console.error('Błąd zapisywania produktów:', error);
-    }
-  };
-
+function FridgeScreen({
+  products,
+  onProductsChange,
+  isLoading,
+}) {
   if (isLoading) {
     return (
       <View style={styles.loading}>
@@ -56,7 +23,6 @@ function FridgeScreen() {
 
   return (
     <View style={styles.container}>
-
       <Text style={styles.title}>Lodówka</Text>
 
       <Text style={styles.description}>
@@ -68,7 +34,7 @@ function FridgeScreen() {
         style={styles.input}
         multiline={true}
         value={products}
-        onChangeText={handleTextChange}
+        onChangeText={onProductsChange}
         placeholder={'Np.\nMleko 2%\nTwaróg chudy\nTuńczyk\nMakaron'}
         placeholderTextColor="#999999"
         textAlignVertical="top"
@@ -78,7 +44,6 @@ function FridgeScreen() {
       <Text style={styles.info}>
         Zmiany zapisywane są automatycznie.
       </Text>
-
     </View>
   );
 }
