@@ -1,39 +1,1235 @@
 [
     {
+        "title": "Spaghetti à la carbonara",
+        "ingredients": [
+            "100g makaron spaghetti",
+            "50g boczku",
+            "1 jajko",
+            "30g twardego sera"
+        ],
+        "steps": [
+            "Zetrzyj drobno ser.",
+            "Roztrzep jajko, dodaj pieprz i połącz ze startym serem na jednolitą masę.",
+            "Pokrój boczek w małą kostkę i usmażyć na patelni, aż tłuszcz się wytopi.",
+            "Ugotuj makaron al dente (ok. 1-2 minuty krócej, niż zaleca producent na opakowaniu) w wodzie z małą ilością soli - boczek i ser są słone. Zachowaj ok. pół szklanki wody z gotowania",
+            "Przełóż makaron na rozgrzaną patelnię (z wyłączonym źródłem ciepła pod nią), wlej dwie łyżki wody z gotowania oraz masę jajeczną.",
+            "Energicznie mieszaj przez 20-30 sekund. Jeżeli sos jest zbyt gęsty, dodawaj w międzyczasie, po łyżce, wodę z gotowania."
+        ],
+        "hidden_ingredients": [
+            "makaron spaghetti",
+            "boczek",
+            "jajko",
+            "ser twardy"
+        ]
+    },
+    {
         "title": "Kanapka z serem",
         "ingredients": [
             "2 kromki chleba",
-            "30 g sera żółtego",
-            "10 g masła"
+            "plaster sera żółtego",
+            "łyżeczka masła"
+        ],
+        "steps": [
+            "Posmaruj pierwszą kromkę masłem, z jednej strony.",
+            "Połóż na posmarowanej części plaster sera.",
+            "Na wierzchu umieść drugą kromkę."
         ],
         "hidden_ingredients": [
             "chleb",
             "ser żółty",
             "masło"
-        ],
-        "steps": [
-            "Posmaruj chleb masłem.",
-            "Połóż ser na jednej kromce.",
-            "Przykryj drugą kromką."
         ]
     },
     {
-        "title": "Makaron z kurczakiem",
+        "title": "Kanapka z warzywami.",
         "ingredients": [
-            "100 g makaronu",
-            "150 g kurczaka",
-            "50 g śmietany"
-        ],
-        "hidden_ingredients": [
-            "makaron",
-            "kurczak",
-            "śmietana"
+            "2 kromki chleba",
+            "1 łyżeczka masła",
+            "liść sałaty lodowej",
+            "pół pomidora",
+            "mały ogórek gruntowy"
         ],
         "steps": [
-            "Ugotuj makaron.",
-            "Pokrój kurczaka.",
-            "Usmaż kurczaka.",
-            "Dodaj śmietanę i wymieszaj."
+            "Posmaruj pierwszą kromkę masłem, z jednej strony.",
+            "Połóż na posmarowanej części liść sałaty.",
+            "Na sałacie umieść cienko pokrojone plastry ogórka.",
+            "Na górze połóż pomidora pokrojonego w 3-4 plastry.",
+            "Dopraw solą i pieprzem zgodnie z upodobaniem.",
+            "Na wierzch połóż drugą kromkę chleba."
+        ],
+        "hidden_ingredients": [
+            "chleb",
+            "masło",
+            "sałata lodowa",
+            "pomidor",
+            "ogórek gruntowy"
+        ]
+    },
+    {
+        "title": "Jajecznica na maśle",
+        "ingredients": [
+            "3 jajka",
+            "1 łyżka masła",
+            "pół średniej cebuli",
+            "mała garść szczypiorku"
+        ],
+        "steps": [
+            "Pokrój cebulę w drobną kostkę.",
+            "Zacznij roztapiać na patelni masło na małym ogniu, wrzuć do niego cebulę.",
+            "Rozbij jajka do szklanki, wsyp po szczypcie soli i pieprzu. Roztrzep.",
+            "Gdy na cebuli pojawi się lekkie zbrązowienie, wlej rozmieszane jajka.",
+            "Cały czas mieszaj zawartość patelni, kontrolując równomierne ścinanie się masy jajecznej.",
+            "Gdy jajecznica osiągnie lubianą przez ciebie konsystencję (od lekko do mocno ściętej), przełóż ją na talerz i posyp drobno pokrojonym szczypiorkiem."
+        ],
+        "hidden_ingredients": [
+            "jajko",
+            "masło",
+            "cebula",
+            "szczypiorek"
+        ]
+    },
+    {
+        "title": "4. Jajecznica z boczkiem",
+        "ingredients": [
+            "3 jajka",
+            "50g boczku",
+            "pół pomidora"
+        ],
+        "steps": [
+            "Pokrój boczek w drobną kostkę.",
+            "Wrzuć boczek na patelnię, na mały ogień i zacznij wytapiać z niego tłuszcz.",
+            "Rozbij jajka do szklanki, wsyp po szczypcie soli i pieprzu. Roztrzep.",
+            "Gdy z boczku wytopi się już większość tłuszczu, wlej jajka.",
+            "Cały czas mieszaj zawartość patelni, kontrolując równomierne ścinanie się masy jajecznej.",
+            "Gdy jajecznica osiągnie lubianą przez ciebie konsystencję (od lekko do mocno ściętej), przełóż ją na talerz.",
+            "Połówkę pomidora podziel na 4 części (ósemki) i połóż na talerzu obok jajecznicy, jako dodatek."
+        ],
+        "hidden_ingredients": [
+            "jajko",
+            "boczek",
+            "pomidor"
+        ]
+    },
+    {
+        "title": "Tosty francuskie na słodko",
+        "ingredients": [
+            "2 kromki chleba",
+            "1 jajko",
+            "30 ml mleka",
+            "1 łyżeczka cukru",
+            "pół łyżeczki cynamonu",
+            "łyżka masła"
+        ],
+        "steps": [
+            "Roztrzep jajko z mlekiem, cukrem i cynamonem.",
+            "Rozgrzej masło na patelni.",
+            "Maczaj obie kromki chleba w przygotowanej masie jajecznej tak, aby były oblepione z każdej strony.",
+            "Smaż tosty na patelni. Gdy pierwsza strona zostanie zarumieniona, odwróć aby chleb przypiekł się równomiernie."
+        ],
+        "hidden_ingredients": [
+            "chleb",
+            "jajko",
+            "mleko",
+            "cukier",
+            "cynamon",
+            "masło"
+        ]
+    },
+    {
+        "title": "Mizeria",
+        "ingredients": [
+            "1 duży ogórek gruntowy",
+            "50g jogurtu naturalnego"
+        ],
+        "steps": [
+            "Obierz ogórka i pokrój go w drobne plastry.",
+            "Posyp ogórka solą (zależnie od uznania) i wstaw do lodówki na 30 minut.",
+            "Odlej wodę, która wypłynęła z ogórka.",
+            "Wymieszaj plastry z jogurtem naturalnym.",
+            "Dodaj pieprz dla smaku."
+        ],
+        "hidden_ingredients": [
+            "ogórek gruntowy",
+            "jogurt naturalny"
+        ]
+    },
+    {
+        "title": "Kotlety schabowe",
+        "ingredients": [
+            "plaster schabu od grubości 1,5 cm",
+            "1 małe jajko",
+            "4 płaskie łyżki bułki tartej",
+            "4 łyżki oleju rzepakowego"
+        ],
+        "steps": [
+            "Przemyj i dobrze osusz schab.",
+            "Rozbij schab tak, aby miał mniej-więcej połowę początkowej wysokości. Przypraw mięso z obu stron solą i pieprzem.",
+            "Przygotuj dwa talerze - do jednego wbij jajko i je roztrzep, a do drugiego wsyp bułkę tartą.",
+            "Rozgrzej olej na patelni.",
+            "Zanurz schab w jajku, a później, od razu, w bułce tartej. Postaraj się, aby mięso zostało całkowicie pokryte.",
+            "Gdy olej będzie gorący, połóż kotleta na patelni.",
+            "Smaż do zarumienienia po obu stronach."
+        ],
+        "hidden_ingredients": [
+            "schab",
+            "jajko",
+            "bułka tarta",
+            "olej rzepakowy"
+        ]
+    },
+    {
+        "title": "Kotlety z fileta z piersi kurczaka.",
+        "ingredients": [
+            "połowa pojedynczej piersi z kurczaka",
+            "1 małe jajko",
+            "2 płaskie łyżki mąki pszennej",
+            "4 płaskie łyżki bułki tartej",
+            "4 łyżki oleju rzepakowego"
+        ],
+        "steps": [
+            "Przemyj i dobrze osusz mięso.",
+            "Wytnij z mięsa żyłki.",
+            "Rozbij mięso na cienkiego kotleta (ok. 5mm).",
+            "Przygotuj trzy talerze - do jednego wbij jajko, roztrzep je i dodaj przyprawy (sól i pieprz), do drugiego wsyp mąkę, a do trzeciego - bułkę tartą.",
+            "Rozgrzej olej na patelni.",
+            "Zanurz filet dokładnie w mące, później w jajku i, na koniec, w bułce tartej. Postaraj się, aby mięso zostało całkowicie pokryte.",
+            "Gdy olej będzie gorący, połóż kotleta na patelni.",
+            "Smaż do zarumienienia po obu stronach."
+        ],
+        "hidden_ingredients": [
+            "pierś z kurczaka",
+            "jajko",
+            "mąka pszenna",
+            "bułka tarta",
+            "olej rzepakowy"
+        ]
+    },
+    {
+        "title": "Sałatka z kurczakiem",
+        "ingredients": [
+            "100g piersi z kurczaka",
+            "75g sałaty lodowej",
+            "6 pomidorków koktajlowych",
+            "25g rukoli",
+            "1 kromka chleba",
+            "2 łyżki oleju rzepakowego",
+            "1 łyżka musztardy",
+            "łyżeczka papryki w proszku",
+            "pół łyżeczki czosnku w proszku"
+        ],
+        "steps": [
+            "Umyj, osusz i pokrój kurczaka w kostkę ok. 1cm.",
+            "Przygotuj marynatę do kurczaka - łyżka oleju, papryka i czosnek. Wymieszaj dokładnie.",
+            "Umieść mięso w przygotowanej mieszance i wstaw do lodówki na 30 minut.",
+            "Warzywa umyj i pokrój - liście sałaty lodowej w cienkie paski, pomidorki na cztery części, a liście rukoli pozostaw w całości. Umieść je w misce.",
+            "Po upływie 30 minut wyjmij kurczaka z lodówki, rozgrzej patelnię i, gdy ta będzie gorąca, umieść na niej mięso.",
+            "Smaż ok. 7 minut mieszając, aby kawałki były równo zarumienione na każdej ze stron.",
+            "Gdy mięso będzie rumiane, rozkrój jeden z kawałów, aby upewnić się, że nie jest w środku surowe. Jeśli jest - smaż kolejne 2 minuty i powtórz test. Gotowego kurczaka przerzuć do miski.",
+            "Pokrój kromkę chleba w kostkę 0,5-1cm i podgrzewaj na patelni do chrupkości. Pamiętaj o tym, aby co jakiś czas zamieszać zawartość patelni.",
+            "Przygotuj sos - łyżka oleju, łyżka musztardy, pół łyżeczki pieprzu i łyżeczka soli. Dobrze wymieszaj i wlej do miski.",
+            "Całość dokładnie wymieszaj, aby sos został rozprowadzony równomiernie. Sałatkę posyp przygotowanymi grzankami."
+        ],
+        "hidden_ingredients": [
+            "pierś z kurczaka",
+            "sałata lodowa",
+            "pomidorki koktajlowe",
+            "rukola",
+            "chleb",
+            "olej rzepakowy",
+            "musztarda",
+            "papryka w proszku",
+            "czosnek w proszku"
+        ]
+    },
+    {
+        "title": "Marchewka z groszkiem",
+        "ingredients": [
+            "1 średnia marchewka",
+            "50g groszku konserwowego",
+            "1 płaska łyżka masła",
+            "1 płaska łyżeczka mąki pszennej"
+        ],
+        "steps": [
+            "Umyj, obierz, pokrój w drobną kostkę - ok. 7-8mm.",
+            "Umieść marchewkę w garnku, wlej wodę (ok. 1 szklanki), wsyp pół łyżeczki soli i gotuj, aż warzywo będzie lekko miękkie.",
+            "Masło umieść na patelni. Dodaj groszek i odsączoną z wody marchewkę. Zacznij podgrzewać całość.",
+            "Po minucie smażenia wymieszaj ok. 30ml wody z mąką i wlej do zawartości patelni. Mieszaj, aż warzywa zostaną oblepione, a z dania wyparuje nadmiarowa woda."
+        ],
+        "hidden_ingredients": [
+            "marchewka",
+            "groszek konserwowy",
+            "masło",
+            "mąka pszenna"
+        ]
+    },
+    {
+        "title": "Kanapka z dżemem",
+        "ingredients": [
+            "2 kromki chleba",
+            "płaska łyżeczka masła",
+            "łyżka dżemu"
+        ],
+        "steps": [
+            "Rozsmaruj masło na jednej stronie jednej kromki chleba.",
+            "Na posmarowanej masłem kromce rozsmaruj dżem.",
+            "Na górze połóż drugą kromkę."
+        ],
+        "hidden_ingredients": [
+            "chleb",
+            "masło",
+            "dżem"
+        ]
+    },
+    {
+        "title": "Kanapka z kremem czekoladowym",
+        "ingredients": [
+            "2 kromki chleba",
+            "łyżka kremu czekoladowego"
+        ],
+        "steps": [
+            "Posmaruj jedną z kromek kremem czekoladowym.",
+            "Na górze połóż drugą kromkę."
+        ],
+        "hidden_ingredients": [
+            "chleb",
+            "krem czekoladowy"
+        ]
+    },
+    {
+        "title": "Naleśniki z serkiem homogenizowanym",
+        "ingredients": [
+            "50g mąki pszennej",
+            "1 małe jajko",
+            "50ml mleka",
+            "łyżka oleju rzepakowego",
+            "1 opakowanie serka homogenizowanego 150g"
+        ],
+        "steps": [
+            "Wbij do miski jajko oraz je roztrzep. Wlej do niego mleko, olej oraz wsyp mąkę. Dokładnie wymieszaj mikserem.",
+            "Do całości wlewaj powoli wodę, cały czas mieszając, aż do uzyskania odpowiedniej konsystencji - podobna do śmietanki.",
+            "Dobrze rozgrzej patelnię na średnim ogniu i smaż (ok 50 sekund na stronę) naleśniki - 3 sztuki. Pamiętaj, aby ciasto rozłożyć w miarę równomiernie na całej powierzchni patelni.",
+            "Rozprowadż serek na całej powierzchni naleśnika, pozostawiając 2cm od brzegu.",
+            "Złóż naleśnik na pół, a później drugi raz na pół - tworząc tzw. trójkąt."
+        ],
+        "hidden_ingredients": [
+            "mąka pszenna",
+            "jajko",
+            "mleko",
+            "olej rzepakowy",
+            "serek homogenizowany"
+        ]
+    },
+    {
+        "title": "Naleśniki z dżemem",
+        "ingredients": [
+            "50g mąki pszennej",
+            "1 małe jajko",
+            "50ml mleka",
+            "łyżka oleju rzepakowego",
+            "60g dżemu (dowolny smak)"
+        ],
+        "steps": [
+            "Wbij do miski jajko oraz je roztrzep. Wlej do niego mleko, olej oraz wsyp mąkę. Dokładnie wymieszaj mikserem.",
+            "Do całości wlewaj powoli wodę, cały czas mieszając, aż do uzyskania odpowiedniej konsystencji - podobnej do śmietanki.",
+            "Dobrze rozgrzej patelnię na średnim ogniu i smaż (ok. 50 sekund na stronę) naleśniki - 3 sztuki. Pamiętaj, aby ciasto rozłożyć w miarę równomiernie na całej powierzchni patelni.",
+            "Rozprowadź dżem na całej powierzchni naleśnika, pozostawiając 2cm od brzegu.",
+            "Złóż naleśnik na pół, a później drugi raz na pół - tworząc tzw. trójkąt."
+        ],
+        "hidden_ingredients": [
+            "mąka pszenna",
+            "jajko",
+            "mleko",
+            "olej rzepakowy",
+            "dżem"
+        ]
+    },
+    {
+        "title": "Naleśniki z masłem orzechowym",
+        "ingredients": [
+            "50g mąki pszennej",
+            "1 małe jajko",
+            "50ml mleka",
+            "łyżka oleju rzepakowego",
+            "45g masła orzechowego"
+        ],
+        "steps": [
+            "Wbij do miski jajko oraz je roztrzep. Wlej do niego mleko, olej oraz wsyp mąkę. Dokładnie wymieszaj mikserem.",
+            "Do całości wlewaj powoli wodę, cały czas mieszając, aż do uzyskania odpowiedniej konsystencji - podobnej do śmietanki.",
+            "Dobrze rozgrzej patelnię na średnim ogniu i smaż (ok. 50 sekund na stronę) naleśniki - 3 sztuki. Pamiętaj, aby ciasto rozłożyć w miarę równomiernie na całej powierzchni patelni.",
+            "Rozprowadź masło orzechowe na całej powierzchni naleśnika, pozostawiając 2cm od brzegu.",
+            "Złóż naleśnik na pół, a później drugi raz na pół - tworząc tzw. trójkąt."
+        ],
+        "hidden_ingredients": [
+            "mąka pszenna",
+            "jajko",
+            "mleko",
+            "olej rzepakowy",
+            "masło orzechowe"
+        ]
+    },
+    {
+        "title": "Naleśniki z kremem czekoladowym i bananem",
+        "ingredients": [
+            "50g mąki pszennej",
+            "1 małe jajko",
+            "50ml mleka",
+            "łyżka oleju rzepakowego",
+            "45g kremu czekoladowego",
+            "1 mały banan (ok. 100g)"
+        ],
+        "steps": [
+            "Wbij do miski jajko oraz je roztrzep. Wlej do niego mleko, olej oraz wsyp mąkę. Dokładnie wymieszaj mikserem.",
+            "Do całości wlewaj powoli wodę, cały czas mieszając, aż do uzyskania odpowiedniej konsystencji - podobnej do śmietanki.",
+            "Dobrze rozgrzej patelnię na średnim ogniu i smaż (ok. 50 sekund na stronę) naleśniki - 3 sztuki. Pamiętaj, aby ciasto rozłożyć w miarę równomiernie na całej powierzchni patelni.",
+            "Rozprowadź krem czekoladowy na całej powierzchni naleśnika, pozostawiając 2cm od brzegu.",
+            "Obierz banana, pokrój go w cienkie plasterki i rozłóż równomiernie na naleśniku.",
+            "Złóż naleśnik na pół, a później drugi raz na pół - tworząc tzw. trójkąt."
+        ],
+        "hidden_ingredients": [
+            "mąka pszenna",
+            "jajko",
+            "mleko",
+            "olej rzepakowy",
+            "krem czekoladowy",
+            "banan"
+        ]
+    },
+    {
+        "title": "Rosół z kostki",
+        "ingredients": [
+            "kostka rosołowa",
+            "1 duża marchewka",
+            "1 średnia cebula",
+            "1 łyżka przyprawy do zup w płynie",
+            "70g makaronu nitki"
+        ],
+        "steps": [
+            "Marchewkę obierz, umyj i pokrój na 4 krótkie części.",
+            "Cebulę przypal - jeśli masz kuchenkę gazową, to nad gazem. Jeżeli nie, przekrój ją na pół i połóż dwie połówki płaską stroną na patelni i smaż do wyraźnego zbrązowienia.",
+            "Wrzuć do garnka marchewkę, pokrojoną w mniejsze części cebulę oraz kostkę rosołową. Wlej wodę i gotuj.",
+            "Po zagotowaniu, gdy bulion przyjmie żółtawo-brązowawy kolor, wlej przyprawę w płynie.",
+            "Osobno, w osolonej wodzie, ugotuj makaron według instrukcji z opakowania.",
+            "Makaron nałóż do miski, zalej rosołem i, według preferencji, dodaj ugotowaną marchewkę i pieprz."
+        ],
+        "hidden_ingredients": [
+            "kostka rosołowa",
+            "marchewka",
+            "cebula",
+            "przyprawa do zup w płynie",
+            "makaron nitki"
+        ]
+    },
+    {
+        "title": "Zupa mleczna na słono",
+        "ingredients": [
+            "200ml mleka",
+            "łyżeczka masła",
+            "40g makaronu nitki"
+        ],
+        "steps": [
+            "Wlej do garnka 200ml mleka, taką samą ilość wody oraz wsyp pół łyżeczki soli. Zagotuj.",
+            "Do zagotowanego płynu wrzuć masło oraz wymieszaj, aby je rozprowadzić w zupie.",
+            "Spróbuj mleka - jeżeli wydaje się niewystarczająco słone, dodaj niewielką szczyptę soli.",
+            "Wrzuć makaron bezpośrednio do mleka i gotuj według zgodnie z czasem proponowanym przez producenta."
+        ],
+        "hidden_ingredients": [
+            "mleko",
+            "masło",
+            "makaron nitki"
+        ]
+    },
+    {
+        "title": "Makaron z truskawkami",
+        "ingredients": [
+            "80g makaronu penne",
+            "50g twarogu półtłustego",
+            "50g jogurtu naturalnego",
+            "10 truskawek",
+            "łyżka cukru"
+        ],
+        "steps": [
+            "Ugotuj makaron zgodnie z zaleceniami producenta.",
+            "Wymieszaj twaróg z połową jogurtu naturalnego oraz połową cukru, w taki sposób, by konsystencja była jak najbardziej stała.",
+            "4 truskawki rozgnieć widelcem. Wymieszaj z cukrem i jogurtem naturalnym na gładką masę.",
+            "Przełóż na talerz dobrze odsączony z wody makaron, na to masa z twarogiem, a później masa z truskawkami.",
+            "Całość udekoruj pozostałymi truskawkami pokrojonymi w ćwiartki lub plastry. Jeżeli danie jest za mało słodkie, całość można dodatkowo posypać cukrem."
+        ],
+        "hidden_ingredients": [
+            "makaron penne",
+            "twaróg półtłusty",
+            "jogurt naturalny",
+            "truskawki",
+            "cukier"
+        ]
+    },
+    {
+        "title": "Spaghetti ze szpinakiem",
+        "ingredients": [
+            "100g makaronu spaghetti",
+            "50g szpinaku",
+            "50ml śmietanki",
+            "łyżka masła",
+            "2 ząbki czosnku"
+        ],
+        "steps": [
+            "Ugotuj makaron al dente (ok. 1-2 minuty krócej, niż zaleca producent na opakowaniu).",
+            "Nalej na patelnię trzy łyżki wody i wrzuć masło.",
+            "Gdy masło się roztopi, dodaj szpinak, przeciśnięty przez praskę czosnek i śmietankę. Przypraw połową łyżeczki pieprzu i szczyptą soli.",
+            "Mieszaj aż do rozpadnięcia się liści lub, jeśli to szpinak rozdrobniony, do osiągnięcia, mniej więcej, jednolitej konsystencji.",
+            "Do gorącego sosu włóż ugotowany, odsączony makaron i mieszaj aż do oblepienia go sosem."
+        ],
+        "hidden_ingredients": [
+            "makaron spaghetti",
+            "szpinak",
+            "śmietanka",
+            "masło",
+            "czosnek"
+        ]
+    },
+    {
+        "title": "Makaron z masłem",
+        "ingredients": [
+            "120g makaronu świderki",
+            "1,5 łyżki masła",
+            "płaska łyżeczka przyprawy uniwersalnej z suszonymi warzywami"
+        ],
+        "steps": [
+            "Ugotuj makaron zgodnie z zaleceniami producenta.",
+            "Na patelni rozpuść masło i wsyp przyprawę.",
+            "Do masła wrzuć ugotowany makaron i mieszaj aż do oblepienia makaronu. Jeżeli nie lubisz makaronu smażonego, wyłącz wcześniej źródło ciepła pod patelnią."
+        ],
+        "hidden_ingredients": [
+            "makaron świderki",
+            "masło",
+            "przyprawa uniwersalna z suszonymi warzywami"
+        ]
+    },
+    {
+        "title": "Koktajl owocowy",
+        "ingredients": [
+            "80ml mleka",
+            "100ml jogurtu naturalnego",
+            "50g truskawek",
+            "50g borówek",
+            "płaska łyżeczka cukru"
+        ],
+        "steps": [
+            "Do kielicha blendera wlej 100ml jogurtu naturalnego oraz 80ml mleka.",
+            "Umyj i osusz truskawki i borówki.",
+            "Wrzuć owoce do blendera.",
+            "Zblenduj całość na gładką masę.",
+            "Spróbuj. Jeżeli owoce okazały się niewystarczająco słodkie, dodaj cukier."
+        ],
+        "hidden_ingredients": [
+            "mleko",
+            "jogurt naturalny",
+            "truskawki",
+            "borówki",
+            "cukier"
+        ]
+    },
+    {
+        "title": "Koktajl à la szarlotka",
+        "ingredients": [
+            "80ml mleka",
+            "100ml jogurtu naturalnego",
+            "1 jabłko",
+            "łyżeczka cynamonu",
+            "płaska łyżeczka cukru"
+        ],
+        "steps": [
+            "Jabłko obierz, pokrój w kostkę i wrzuć do garnka. Zalej 100ml wody i gotuj do miękkości po przykryciem.",
+            "Jabłko odsącz.",
+            "Do kielicha blendera wlej 100ml jogurtu naturalnego oraz 80ml mleka.",
+            "Jabłko i cynamon umieść w blenderze. Miksuj na gładko.",
+            "Spróbuj. Jeżeli owoce okazały się niewystarczająco słodkie, dodaj cukier."
+        ],
+        "hidden_ingredients": [
+            "mleko",
+            "jogurt naturalny",
+            "jabłko",
+            "cynamon",
+            "cukier"
+        ]
+    },
+    {
+        "title": "Kotlety mielone",
+        "ingredients": [
+            "100g mięsa mielonego",
+            "1 małe jajko",
+            "1 mała cebula",
+            "2 ząbki czosnku",
+            "4 łyżki oleju rzepakowego",
+            "4 łyżki bułki tartej"
+        ],
+        "steps": [
+            "Cebulę zeszklij na łyżce oleju rzepakowego. Nie myj póżniej patelni.",
+            "Cebulę, przeciśnięty przez praskę czosnek i jajko wymieszaj z mięsem mielonym. Dodaj sporą szczyptę soli i pół łyżeczki pieprzu.",
+            "Do masy stopniowo dodawaj bułkę tartą, aby konsystencja była zwarta.",
+            "Z gotowej masy uformuj kotlety i obtocz w bułce tartej (na ten proces powinny wystarczyć ok. 2 łyżki z całości).",
+            "Kotlety smaż na oleju rzepakowym do zbrązowienia - na tej samej patelni, na której wcześniej smażona była cebula."
+        ],
+        "hidden_ingredients": [
+            "mięso mielone",
+            "jajko",
+            "cebula",
+            "czosnek",
+            "olej rzepakowy",
+            "bułka tarta"
+        ]
+    },
+    {
+        "title": "Wrap wegetariański",
+        "ingredients": [
+            "1 placek tortilli pszennej",
+            "60g cukinii",
+            "pół pomidora",
+            "1 jajko",
+            "3 liście sałaty lodowej",
+            "1 płaska łyżka majonezu",
+            "1 łyżka musztardy"
+        ],
+        "steps": [
+            "Ugotuj jajko na twardo.",
+            "Cukinię pokrój w paski i ugriluj/podsmaż na suchej patelni i odłóż.",
+            "Wymieszaj musztardę i majonez, dopraw solą i pieprzem.",
+            "Jeżeli tortilla nie jest elastyczna, to na patelni rozgrzej dwie łyżki wody. Gdy większość odparuje, połóż na niej tortillę - po 10 sekund na stronę.",
+            "Posmaruj tortillę 2/3 sosu.",
+            "Na tortilli ułóż cukinię, pokrojonego w półplasterki pomidora, jajko pokrojone w słupki i poszatkowaną sałatę.",
+            "Polej górę pozostałym sosem i zawiń wrapa."
+        ],
+        "hidden_ingredients": [
+            "tortilla pszenna",
+            "cukinia",
+            "pomidor",
+            "jajko",
+            "sałata lodowa",
+            "majonez",
+            "musztarda"
+        ]
+    },
+    {
+        "title": "Wrap z kurczakiem",
+        "ingredients": [
+            "1 placek tortilli pszennej",
+            "100g piersi z kurczaka",
+            "pół pomidora",
+            "3 liście sałaty lodowej",
+            "1 płaska łyżka majonezu",
+            "1 łyżka musztardy",
+            "łyżeczka oleju rzepakowego",
+            "łyżeczka papryki słodkiej w proszku",
+            "łyżeczka czosnku w proszku"
+        ],
+        "steps": [
+            "Pierś z kurczaka pokrój w niewielkie paski, dopraw solą, pieprzem, papryką słodką i czosnkiem.",
+            "Na patelni rozgrzej olej i smaż kurczaka na średnim ogniu, aż będzie całkowicie usmażony w środku. Odłóż na chwilę do ostygnięcia.",
+            "Wymieszaj musztardę i majonez, dopraw solą i pieprzem.",
+            "Jeżeli tortilla nie jest elastyczna, to na patelni rozgrzej dwie łyżki wody. Gdy większość odparuje, połóż na niej tortillę - po 10 sekund na stronę.",
+            "Posmaruj tortillę 2/3 sosu.",
+            "Na tortilli ułóż kurczaka, pokrojonego w półplasterki pomidora i poszatkowaną sałatę.",
+            "Polej górę pozostałym sosem i zawiń wrapa."
+        ],
+        "hidden_ingredients": [
+            "tortilla pszenna",
+            "pierś z kurczaka",
+            "pomidor",
+            "sałata lodowa",
+            "majonez",
+            "musztarda",
+            "olej rzepakowy",
+            "papryka słodka w proszku",
+            "czosnek w proszku"
+        ]
+    },
+    {
+        "title": "Ryż na mleku",
+        "ingredients": [
+            "50g ryżu",
+            "150g mleka",
+            "łyżka miodu",
+            "płaska łyżeczka cynamonu"
+        ],
+        "steps": [
+            "Wsyp ryż do garnka i zalej mlekiem.",
+            "Umieść garnek na małym ogniu i powoli podgrzewaj.",
+            "Co kilka minut mieszaj ryż, aby nic nie przypalić.",
+            "Po około 15 minutach ryż powinien być gotowy. Jeżeli wciąż jest twardy, gotuj go nadal ciągle pilnując.",
+            "Danie przełóż do miseczki. Wymieszaj dokładnie z miodem i cynamonem."
+        ],
+        "hidden_ingredients": [
+            "ryż",
+            "mleko",
+            "miód",
+            "cynamon"
+        ]
+    },
+    {
+        "title": "Tosty z szynką i serem",
+        "ingredients": [
+            "4 kromki chleba",
+            "2 płaskie łyżeczki masła",
+            "2 plasterki szynki",
+            "2 plasterki żółtego sera",
+            "łyżka ketchupu"
+        ],
+        "steps": [
+            "Dwie kromki chleba posmaruj masłem.",
+            "Na posmarowanych kromkach połóż, po kolei, po plastrze szynki, sera i kolejnej kromce chleba.",
+            "Kanapki przełóż do opiekacza lub, jeżeli go nie masz, smaż na nieprzywierającej patelni aż do rozpuszczenia sera i zarumienienia chleba.",
+            "Tosty polej ketchupem lub maczaj je w nim."
+        ],
+        "hidden_ingredients": [
+            "chleb",
+            "masło",
+            "szynka",
+            "ser żółty",
+            "ketchup"
+        ]
+    },
+    {
+        "title": "Ciasto z kubka",
+        "ingredients": [
+            "1 jajko",
+            "4 łyżki mąki",
+            "3 łyżki cukru",
+            "4 łyżki mleka",
+            "pół płaskiej łyżeczki proszku do pieczenia",
+            "płaska łyżeczka kakao",
+            "2 łyżki oleju"
+        ],
+        "steps": [
+            "Jajko wbij do kubka i roztrzep.",
+            "Pozostałe składniki wlej i wsyp do jajka.",
+            "Dodaj małą szczyptę soli i dokładnie wymieszaj całość.",
+            "Podgrzewaj w kuchence mikrofalowej przez ok.2 minuty, pilnując, aby się nie przypaliło. Jeżeli konsystencja pozostaje płynna, podgrzewaj jeszcze chwilę."
+        ],
+        "hidden_ingredients": [
+            "jajko",
+            "mąka",
+            "cukier",
+            "mleko",
+            "proszek do pieczenia",
+            "kakao",
+            "olej"
+        ]
+    },
+    {
+        "title": "Kogel-mogel",
+        "ingredients": [
+            "2 jajka",
+            "3 łyżeczki cukru"
+        ],
+        "steps": [
+            "Umyj i sparz jajka przez kilka sekund.",
+            "Oddziel żółtka od białek.",
+            "Do żółtek dodaj cukier i dokładnie ucieraj - mikserem lub trzepaczką.",
+            "Kogel-mogel jest gotowy, gdy cukier się rozpuści i nie będzie wyczuwalny pod trzepaczką/mieszadłem miksera."
+        ],
+        "hidden_ingredients": [
+            "jajko",
+            "cukier"
+        ]
+    },
+    {
+        "title": "Kakaowy kogel mogel",
+        "ingredients": [
+            "2 jajka",
+            "3 łyżeczki cukru",
+            "płaska łyżeczka kakao"
+        ],
+        "steps": [
+            "Umyj i sparz jajka przez kilka sekund.",
+            "Oddziel żółtka od białek.",
+            "Do żółtek dodaj kakao oraz cukier i dokładnie ucieraj - mikserem lub trzepaczką.",
+            "Kogel-mogel jest gotowy, gdy cukier się rozpuści i nie będzie wyczuwalny pod trzepaczką/mieszadłem miksera."
+        ],
+        "hidden_ingredients": [
+            "jajko",
+            "cukier",
+            "kakao"
+        ]
+    },
+    {
+        "title": "Hamburger",
+        "ingredients": [
+            "80g mielonego mięsa wołowego",
+            "pół płaskiej łyżeczki czosnku w proszku",
+            "bułka (najlepiej hamburgerowa)",
+            "płaska łyżka majonezu",
+            "łyżka ketchupu",
+            "liść sałaty",
+            "plaster pomidora"
+        ],
+        "steps": [
+            "Mięso zagnieć z czosnkiem w proszku - szybko, ale dokładnie.",
+            "Mięso spłaszcz do formy dysku o wysokości ok. 1cm i smaż z dwóch stron na rozgrzanej patelni wedle uznania (zależnie od preferowanego stopnia usmażenia mięsa).",
+            "Po zdjęciu z patelni kotleta, połóż na wytopionym tłuszczu przekrojoną na pół bułkę, środkową częścią na dół. Gdy tłuszcz wsiąknie, a bułka zacznie być lekko chrupka, zdejmij ją z patelni.",
+            "Dolną część bułki posmaruj majonezem. Potem ułóż w kolejności, od dołu: sałata, kotlet, pomidor.",
+            "Polej ketchupem i połóż górną część bułki."
+        ],
+        "hidden_ingredients": [
+            "mięso mielone wołowe",
+            "czosnek w proszku",
+            "bułka hamburgerowa",
+            "majonez",
+            "ketchup",
+            "sałata",
+            "pomidor"
+        ]
+    },
+    {
+        "title": "Cheeseburger",
+        "ingredients": [
+            "80g mielonego mięsa wołowego",
+            "pół płaskiej łyżeczki czosnku w proszku",
+            "bułka (najlepiej hamburgerowa)",
+            "płaska łyżka majonezu",
+            "łyżka ketchupu",
+            "liść sałaty",
+            "plaster pomidora",
+            "plaster sera żółtego"
+        ],
+        "steps": [
+            "Mięso zagnieć z czosnkiem w proszku - szybko, ale dokładnie.",
+            "Mięso spłaszcz do formy dysku o wysokości ok. 1cm i smaż pierwszą stronę na rozgrzanej patelni wedle uznania (zależnie od preferowanego stopnia usmażenia mięsa).",
+            "Gdy pierwsza strona jest odpowiednio zarumieniona, obróć burgera a na jego górze połóż ser i smaż dalej, aż druga strona też będzie gotowa.",
+            "Po zdjęciu z patelni kotleta, połóż na wytopionym tłuszczu przekrojoną na pół bułkę, środkową częścią na dół. Gdy tłuszcz wsiąknie, a bułka zacznie być lekko chrupka, zdejmij ją z patelni.",
+            "Dolną część bułki posmaruj majonezem. Potem ułóż w kolejności, od dołu: sałata, kotlet - razem z serem, pomidor.",
+            "Polej ketchupem i połóż górną część bułki."
+        ],
+        "hidden_ingredients": [
+            "mięso mielone wołowe",
+            "czosnek w proszku",
+            "bułka hamburgerowa",
+            "majonez",
+            "ketchup",
+            "sałata",
+            "pomidor",
+            "ser żółty"
+        ]
+    },
+    {
+        "title": "Makaron z sosem serowym",
+        "ingredients": [
+            "100g makaronu kolanka",
+            "100ml mleka",
+            "50ml śmietanki",
+            "30g żółtego sera",
+            "pół płaskiej łyżeczki gałki muszkatołowej",
+            "płaska łyżeczka kurkumy"
+        ],
+        "steps": [
+            "Ugotuj makaron al dente (ok. 1-2 minuty krócej, niż zaleca producent na opakowaniu).",
+            "Na patelnię wlej mleko, śmietankę. Dodaj gałkę muszkatołową, kurkumę, szczyptę soli (nie dużo, ser jest słony) i pieprz - do smaku.",
+            "Po wymieszeniu całości, dodaj starty lub drobno pokrojony ser, rozpuść go i mieszaj do uzyskania gładkiego sosu.",
+            "Wrzuć na patelnię makaron i mieszaj, aby oblepił się sosem. Podgrzewaj całość ok. 2 minut."
+        ],
+        "hidden_ingredients": [
+            "makaron kolanka",
+            "mleko",
+            "śmietanka",
+            "ser żółty",
+            "gałka muszkatołowa",
+            "kurkuma"
+        ]
+    },
+    {
+        "title": "Budyń waniliowy",
+        "ingredients": [
+            "180ml mleka - niepełna szklanka",
+            "1 żółtko jajka",
+            "1,5 płaskiej łyżki cukru",
+            "1 łyżka skrobi ziemniaczanej",
+            "kilka kropel aromatu waniliowego"
+        ],
+        "steps": [
+            "Żółtko, 2/3 mleka (120ml), aromat waniliowy i cukier umieść w małym rondelku i zacznij podgrzewać. W międzyczasie mieszaj, aby powstała jednolita masa, a cukier się rozpuścił. Nie można doprowadzić do zagotowania.",
+            "Do pozostałej części mleka wsyp skrobię ziemniaczaną i dokładnie wymieszaj - tak, aby nie było grudek.",
+            "Gdy podgrzewana mieszanina zacznie bulgotać, wlej powoli skrobię z mlekiem. Mieszaj cały czas.",
+            "Po minucie wyłącz źródło ciepła, ale mieszaj dalej - przez ok. 2 minuty."
+        ],
+        "hidden_ingredients": [
+            "mleko",
+            "żółtko jajka",
+            "cukier",
+            "skrobia ziemniaczana",
+            "aromat waniliowy"
+        ]
+    },
+    {
+        "title": "Budyń kakaowy",
+        "ingredients": [
+            "180ml mleka - niepełna szklanka",
+            "1 żółtko jajka",
+            "1,5 płaskiej łyżki cukru",
+            "1 łyżka skrobi ziemniaczanej",
+            "łyżeczka kakao"
+        ],
+        "steps": [
+            "Żółtko, 2/3 mleka (120ml) i cukier umieść w małym rondelku i zacznij podgrzewać. W międzyczasie mieszaj, aby powstała jednolita masa, a cukier się rozpuścił. Nie można doprowadzić do zagotowania.",
+            "Do pozostałej części mleka wsyp kakao oraz skrobię ziemniaczaną i dokładnie wymieszaj - tak, aby nie było grudek.",
+            "Gdy podgrzewana mieszanina zacznie bulgotać, wlej powoli skrobię z mlekiem. Mieszaj cały czas.",
+            "Po minucie wyłącz źródło ciepła, ale mieszaj dalej - przez ok. 2 minuty."
+        ],
+        "hidden_ingredients": [
+            "mleko",
+            "żółtko jajka",
+            "cukier",
+            "skrobia ziemniaczana",
+            "kakao"
+        ]
+    },
+    {
+        "title": "Kisiel truskawkowy",
+        "ingredients": [
+            "120g truskawek",
+            "1 płaska łyżka skrobi ziemniaczanej",
+            "1 płaska łyżka cukru"
+        ],
+        "steps": [
+            "Pokrój truskawki w ósemki.",
+            "Wrzuć owoce do małego garnka. Wlej 150ml wody i wsyp cukier.",
+            "Gotuj pod przykryciem do momentu, aż owoce zaczną się rozpadać.",
+            "Rozmieszaj skrobię ziemniaczaną dokładnie - aby nie było grudek - w 60ml wody.",
+            "Wlewaj mieszaninę skrobi i wody do owoców powoli, ciągle mieszając.",
+            "Po minucie wyłącz źródło ciepła, ale mieszaj dalej - przez kolejną minutę."
+        ],
+        "hidden_ingredients": [
+            "truskawki",
+            "skrobia ziemniaczana",
+            "cukier"
+        ]
+    },
+    {
+        "title": "Kisiel pomarańczowy",
+        "ingredients": [
+            "połowa pomarańczy",
+            "1 płaska łyżka skrobi ziemniaczanej",
+            "2,5 płaskiej łyżki cukru"
+        ],
+        "steps": [
+            "Pokrój pomarańczę - każdą cząstkę na 3-4 części i pozbądź się pestek.",
+            "Wrzuć owoce do małego garnka. Wlej 150ml wody i wsyp cukier. Jeżeli pomarańcze są słodkie, wystarczy 1 łyżka cukru.",
+            "Gotuj pod przykryciem do momentu, aż owoce zaczną się rozpadać.",
+            "Rozmieszaj skrobię ziemniaczaną dokładnie - aby nie było grudek - w 60ml wody.",
+            "Wlewaj mieszaninę skrobi i wody do owoców powoli, ciągle mieszając.",
+            "Po minucie wyłącz źródło ciepła, ale mieszaj dalej - przez kolejną minutę."
+        ],
+        "hidden_ingredients": [
+            "pomarańcza",
+            "skrobia ziemniaczana",
+            "cukier"
+        ]
+    },
+    {
+        "title": "Galaretka z owocami",
+        "ingredients": [
+            "50g truskawek",
+            "50g jagód",
+            "30g malin",
+            "łyżka soku z cytryny",
+            "łyżka cukru",
+            "łyżka żelatyny"
+        ],
+        "steps": [
+            "Połowę owoców wrzuć do garnka, zalej szklanką wody i zagotuj.",
+            "Po dwóch gotowania, wyłącz źródło ciepła.",
+            "Podgrzane owoce rozgnieć w wodzie widelcem, aby rozpadły się jak najdrobniej.",
+            "Do gorącej wody wsyp żelatynę i mieszaj, aż granulki się całkowicie rozpuszczą.",
+            "Do wody wlej sok z cytryny i wsyp cukier. Dokładnie zamieszaj.",
+            "Gdy galaretka już przestygnie i będzie tężeć, przelej ją do miseczki i włóż do niej pozostałe owoce."
+        ],
+        "hidden_ingredients": [
+            "truskawki",
+            "jagody",
+            "maliny",
+            "sok z cytryny",
+            "cukier",
+            "żelatyna"
+        ]
+    },
+    {
+        "title": "Jabłko zapiekane z kruszonką.",
+        "ingredients": [
+            "1 jabłko",
+            "łyżka cukru waniliowego",
+            "łyżka mąki",
+            "płaska łyżka masła",
+            "jedna czwarta płaskiej łyżeczki cynamonu"
+        ],
+        "steps": [
+            "Wymieszaj dokładnie, ręcznie, masło, cukier, mąkę i cynamon. Gdy masa będzie zwarta i jednolita, włóż ją na 15 minut do zamrażarki",
+            "Jabłko przekrój pionowo na pół.",
+            "Wydrąż z obu połówek gniazda nasienne.",
+            "Połóż połówki wewnętrzną stroną jabłka do blachy, na papierze do pieczenia, i piecz w piekarniku w 180 stopniach przez 8 minut.",
+            "Ostrożnie obróć jabłka, zetrzyj/odrywaj z kruszonki małe kawałki i połóż je na jabłkach.",
+            "Włóż jabłka z powrotem do piekarnika i piecz do zarumienienia się kruszonki."
+        ],
+        "hidden_ingredients": [
+            "jabłko",
+            "cukier waniliowy",
+            "mąka",
+            "masło",
+            "cynamon"
+        ]
+    },
+    {
+        "title": "Puree ziemniaczane",
+        "ingredients": [
+            "300g ziemniaków",
+            "łyżka masła",
+            "2 łyżki mleka"
+        ],
+        "steps": [
+            "Obierz, przepłucz i pokrój ziemniaki w kostkę o boku 3cm.",
+            "Włóż ziemniaki do garnka zalej wodą i zagotuj. Gdy woda będzie już bulgotać, wsyp łyżeczkę soli.",
+            "Gdy ziemniaki będą miękkie, odcedź je.",
+            "Garnek z ziemniakami zacznij ponownie podgrzewać, aby wyparować część pozostałej wody (ok. 40-50 sekund).",
+            "Masło rozpuść w kuchence mikrofalowej (lub na patelni) i wymieszaj z mlekiem tak, aby całość była zauważalnie ciepła. Dodaj szczyptę soli i pieprzu.",
+            "Ziemniaki dokładnie ugnieć.",
+            "Do ziemniaków wlej mleko i dokładnie wymieszaj łyżką."
+        ],
+        "hidden_ingredients": [
+            "ziemniaki",
+            "masło",
+            "mleko"
+        ]
+    },
+    {
+        "title": "Frytki",
+        "ingredients": [
+            "200g ziemniaków",
+            "0,5 litra oleju rzepakowego"
+        ],
+        "steps": [
+            "Ziemniaki obierz i pokrój w cienkie słupki (ok. 7-8mm).",
+            "Dokładnie przemyj pokrojone ziemniaki.",
+            "Włóż ziemniaki do miski z połową litra zimnej wody. Wsyp 1,5 łyżeczki soli.",
+            "Przemieszaj całość kilka razy i odstaw do lodówki na godzinę.",
+            "Ziemniaki całkowicie osusz na ręczniku papierowym.",
+            "Do garnka wlej olej i zacznij podgrzewać.",
+            "Gdy olej będzie wystarczająco gorący (tj. gdy włożona do oleju drewniana łyżka sprawia, że pojawiają się wokół niej małe bąbelki), włóż do niego ziemniaki.",
+            "Po 8 minutach, przy pomocy łyżki cedzakowej, sprawdzaj stopień usmażenia frytek. Gdy te będą złociste, wyjmij i odsącz z reszty oleju na ręczniku papierowym."
+        ],
+        "hidden_ingredients": [
+            "ziemniaki",
+            "olej rzepakowy"
+        ]
+    },
+    {
+        "title": "Sałatka grecka",
+        "ingredients": [
+            "75g sałaty lodowej",
+            "pół ogórka zielonego",
+            "1 pomidor",
+            "pół czerwonej papryki",
+            "40g sera feta",
+            "5 oliwek czarnych",
+            "1 łyżka oliwy z oliwek",
+            "1 łyżeczka soku z cytryny",
+            "pół łyżeczki oregano"
+        ],
+        "steps": [
+            "Warzywa umyj i osusz.",
+            "Sałatę lodową porwij na mniejsze kawałki i umieść w misce.",
+            "Ogórka pokrój w półplasterki, pomidora w większą kostkę, a paprykę w paski. Dodaj do sałaty.",
+            "Oliwki przekrój na pół, a fetę pokrój w kostkę i dodaj do pozostałych składników.",
+            "Przygotuj sos - wymieszaj oliwę z oliwek, sok z cytryny, oregano, sól i pieprz.",
+            "Polej sałatkę przygotowanym sosem i delikatnie wymieszaj."
+        ],
+        "hidden_ingredients": [
+            "sałata lodowa",
+            "ogórek zielony",
+            "pomidor",
+            "papryka czerwona",
+            "ser feta",
+            "oliwki czarne",
+            "oliwa z oliwek",
+            "sok z cytryny",
+            "oregano"
+        ]
+    },
+    {
+        "title": "Sałatka z tuńczykiem i jajkiem",
+        "ingredients": [
+            "75g sałaty rzymskiej",
+            "pół puszki tuńczyka w sosie własnym (ok. 60g po odsączeniu)",
+            "1 jajko",
+            "pół ogórka zielonego",
+            "40g kukurydzy konserwowej",
+            "1 łyżka jogurtu naturalnego",
+            "1 łyżeczka majonezu",
+            "1 łyżeczka musztardy"
+        ],
+        "steps": [
+            "Ugotuj jajko na twardo, następnie ostudź i obierz ze skorupki.",
+            "Sałatę umyj, osusz, pokrój w paski i umieść w misce.",
+            "Ogórka pokrój w półplasterki, a kukurydzę odsącz z zalewy. Dodaj wszystko do sałaty.",
+            "Tuńczyka odsącz z zalewy i rozdrobnij widelcem. Dodaj do miski.",
+            "Jajko pokrój w ćwiartki i ułóż na wierzchu sałatki.",
+            "Przygotuj sos - wymieszaj jogurt naturalny, majonez, musztardę, sól i pieprz.",
+            "Polej sałatkę przygotowanym sosem."
+        ],
+        "hidden_ingredients": [
+            "sałata rzymska",
+            "tuńczyk w sosie własnym",
+            "jajko",
+            "ogórek zielony",
+            "kukurydza konserwowa",
+            "jogurt naturalny",
+            "majonez",
+            "musztarda"
+        ]
+    },
+    {
+        "title": "Sałatka z mozzarellą i awokado",
+        "ingredients": [
+            "50g rukoli",
+            "50g roszponki",
+            "pół awokado",
+            "4 pomidorki koktajlowe",
+            "60g mozzarelli",
+            "1 łyżka oliwy z oliwek",
+            "1 łyżeczka soku z cytryny",
+            "pół łyżeczki miodu"
+        ],
+        "steps": [
+            "Rukolę i roszponkę umyj, osusz i umieść w misce.",
+            "Pomidorki umyj i pokrój na cztery części.",
+            "Awokado przekrój na pół, usuń pestkę, obierz ze skórki i pokrój w kostkę.",
+            "Mozzarellę odsącz z zalewy i pokrój w niewielkie kawałki.",
+            "Dodaj wszystkie składniki do miski.",
+            "Przygotuj sos - wymieszaj oliwę z oliwek, sok z cytryny, miód, sól i pieprz.",
+            "Polej sałatkę przygotowanym sosem i delikatnie wymieszaj."
+        ],
+        "hidden_ingredients": [
+            "rukola",
+            "roszponka",
+            "awokado",
+            "pomidorki koktajlowe",
+            "mozzarella",
+            "oliwa z oliwek",
+            "sok z cytryny",
+            "miód"
+        ]
+    },
+    {
+        "title": "Pierogi ruskie",
+        "ingredients": [
+            "80g mąki pszennej",
+            "60g twarogu",
+            "100g ziemniaków",
+            "pół małej cebuli",
+            "łyżka masła"
+        ],
+        "steps": [
+            "Wymieszaj mąkę z 40ml gorącej wody. Zagniataj i, zależnie od konsystencji, w razie potrzeby dodawaj małą ilość mąki lub wody. Odstaw ciasto na bok.",
+            "Ziemniaki obierz, drobno pokrój i umyj.",
+            "Ugotuj ziemniaki w osolonej wodzie.",
+            "Ugotowane ziemniaki ugnieć lub przepuść przez praskę do ziemniaków.",
+            "Cebulę pokrój w drobną kostkę i usmaż na maśle.",
+            "Wymieszaj twaróg, ziemniaki, cebulę, łyżeczkę pieprzu i odrobinę soli.",
+            "Rozwałkuj ciasto. Wykrawaj z niego koła z pomocą szklanki. Powinno tak powstać 6-8 pierogów.",
+            "Na środku okręgu umieść odpowiednią ilość farszu - całość podzielona przez liczbę okręgów z ciasta - w taki sposób, by brzegi miały wystarczająco miejsca, by je skleić.",
+            "Składaj pierogi w kształt półkola, dokładnie sklejając brzeg ciasta.",
+            "Pierogi wrzuć do gotującej się, osolonej wody i wyjmij po 3 minutach od momentu, jak wypłyną na wierzch."
+        ],
+        "hidden_ingredients": [
+            "mąka pszenna",
+            "twaróg",
+            "ziemniaki",
+            "cebula",
+            "masło"
+        ]
+    },
+    {
+        "title": "Pierogi z mięsem",
+        "ingredients": [
+            "80g mąki pszennej",
+            "100g mięsa z nogi kurczaka",
+            "ćwierć małej cebuli",
+            "łyżka oleju rzepakowego",
+            "2 łyżki bulionu",
+            "pół łyżeczki majeranku"
+        ],
+        "steps": [
+            "Wymieszaj mąkę z 40ml gorącej wody. Zagniataj i, zależnie od konsystencji, w razie potrzeby dodawaj małą ilość mąki lub wody. Odstaw ciasto na bok.",
+            "Mięso ugotuj w osolonej wodzie do miękkości. Następnie odcedź i pozostaw do ostygnięcia.",
+            "Cebulę pokrój w drobną kostkę i usmaż na oleju do zeszklenia.",
+            "Ugotowane mięso zmiel lub bardzo drobno posiekaj.",
+            "Wymieszaj mięso z cebulą, majerankiem, pieprzem, solą i bulionem. Farsz powinien być wilgotny, ale nie płynny.",
+            "Rozwałkuj ciasto. Wykrawaj z niego koła z pomocą szklanki. Powinno tak powstać 6–8 pierogów.",
+            "Na środku okręgu umieść odpowiednią ilość farszu, aby w każdym pierogu było po równo, pozostawiając brzegi wolne, by można je było skleić.",
+            "Składaj pierogi w kształt półkola, dokładnie sklejając brzeg ciasta.",
+            "Pierogi wrzuć do gotującej się, osolonej wody i wyjmij po około 3 minutach od momentu, jak wypłyną na wierzch."
+        ],
+        "hidden_ingredients": [
+            "mąka pszenna",
+            "mięso z nogi kurczaka",
+            "cebula",
+            "olej rzepakowy",
+            "bulion",
+            "majeranek"
+        ]
+    },
+    {
+        "title": "Pierogi z kapustą i grzybami",
+        "ingredients": [
+            "80g mąki pszennej",
+            "100g kapusty kiszonej",
+            "dwie pieczarki",
+            "ćwierć małej cebuli",
+            "łyżka oleju rzepakowego",
+            "pół łyżeczki majeranku"
+        ],
+        "steps": [
+            "Wymieszaj mąkę z 40ml gorącej wody. Zagniataj i, zależnie od konsystencji, w razie potrzeby dodawaj małą ilość mąki lub wody. Odstaw ciasto na bok.",
+            "Kapustę kiszoną przepłucz wodą, jeśli jest bardzo kwaśna. Drobno posiekaj.",
+            "Umieść kapustę w garnku, zalej niewielką ilością wody i gotuj przez około 20-30 minut do miękkości. Następnie dokładnie odcedź.",
+            "Pieczarki umyj, osusz i pokrój w drobną kostkę.",
+            "Cebulę pokrój w drobną kostkę. Na patelni rozgrzej olej i podsmaż cebulę oraz pieczarki.",
+            "Dodaj ugotowaną kapustę, majeranek, sól i pieprz. Całość dokładnie wymieszaj i smaż jeszcze przez kilka minut, aby odparować nadmiar wilgoci.",
+            "Farsz pozostaw do ostygnięcia.",
+            "Rozwałkuj ciasto. Wykrawaj z niego koła z pomocą szklanki. Powinno tak powstać 6–8 pierogów.",
+            "Na środku okręgu umieszczaj równą ilość farszu, pozostawiając brzegi wolne, by można je było skleić.",
+            "Składaj pierogi w kształt półkola, dokładnie sklejając brzeg ciasta.",
+            "Pierogi wrzuć do gotującej się, osolonej wody i wyjmij po około 3 minutach od momentu, jak wypłyną na wierzch."
+        ],
+        "hidden_ingredients": [
+            "mąka pszenna",
+            "kapusta kiszona",
+            "pieczarki",
+            "cebula",
+            "olej rzepakowy",
+            "majeranek"
+        ]
+    },
+    {
+        "title": "Pierogi z truskawkami i serem",
+        "ingredients": [
+            "80g mąki pszennej",
+            "60g twarogu półtłustego",
+            "70g truskawek",
+            "1 łyżeczka cukru",
+            "1 łyżka jogurtu naturalnego"
+        ],
+        "steps": [
+            "Wymieszaj mąkę z 40ml gorącej wody. Zagniataj i, zależnie od konsystencji, w razie potrzeby dodawaj małą ilość mąki lub wody. Odstaw ciasto na bok.",
+            "Truskawki umyj, usuń szypułki i pokrój w drobną kostkę - 5-7mm.",
+            "Twaróg rozgnieć widelcem, dodaj cukier oraz jogurt naturalny. Dokładnie wymieszaj do uzyskania jednolitej masy.",
+            "Do masy serowej dodaj pokrojone truskawki i delikatnie wymieszaj.",
+            "Rozwałkuj ciasto. Wykrawaj z niego koła z pomocą szklanki. Powinno tak powstać 6–8 pierogów.",
+            "Na środku okręgu umieszczaj do każdego pieroga po równo farszu, pozostawiając brzegi wolne, by można je było skleić.",
+            "Składaj pierogi w kształt półkola, dokładnie sklejając brzeg ciasta.",
+            "Pierogi wrzuć do gotującej się wody i wyjmij po około 2–3 minutach od momentu, jak wypłyną na wierzch."
+        ],
+        "hidden_ingredients": [
+            "mąka pszenna",
+            "twaróg półtłusty",
+            "truskawki",
+            "cukier",
+            "jogurt naturalny"
         ]
     }
 ]
