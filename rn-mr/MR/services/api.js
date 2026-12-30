@@ -1,17 +1,22 @@
 
 const API_BASE_URL = 'https://cristiano-fleury-vitally.ngrok-free.dev';
 
-// Wspólna funkcja do wysyłania żądań HTTP
-async function postRequest(endpoint, body) {
+// --------------------------------------------------
+// WSPÓLNA OBSŁUGA ŻĄDAŃ HTTP
+// --------------------------------------------------
+
+async function request(endpoint, options = {}) {
   let response;
 
   try {
     response = await fetch(`${API_BASE_URL}${endpoint}`, {
-      method: 'POST',
+      method: options.method ?? 'GET',
       headers: {
         'Content-Type': 'application/json',
       },
-      body: JSON.stringify(body),
+      ...(options.body !== undefined
+        ? { body: JSON.stringify(options.body) }
+        : {}),
     });
   } catch (error) {
     throw new Error(
@@ -38,43 +43,61 @@ async function postRequest(endpoint, body) {
   return data;
 }
 
-// Wysyłanie zapytania do Gemini
+// --------------------------------------------------
+// PIERWSZE ZAPYTANIE
+// --------------------------------------------------
+
 export async function sendChatRequest(message, conversationId) {
-  return postRequest('/api/chat', {
-    message,
-    ...(conversationId ? { conversationId } : {}),
+  return request('/api/chat', {
+    method: 'POST',
+    body: {
+      message,
+      ...(conversationId ? { conversationId } : {}),
+    },
   });
 }
 
-// Sprawdzanie późniejszej odpowiedzi Hydrogen
-export async function getHydrogenResult(requestId) {
-  let response;
+// --------------------------------------------------
+// URUCHOMIENIE KOLEJNEGO ETAPU
+// --------------------------------------------------
 
-  try {
-    response = await fetch(
-      `${API_BASE_URL}/api/chat/result/${encodeURIComponent(requestId)}`,
-    );
-  } catch (error) {
-    throw new Error(
-      error.message === 'Network request failed'
-        ? 'Nie można połączyć się z serwerem.'
-        : error.message,
-    );
-  }
+export async function startNextStage(requestId) {
+  return request(
+    `/api/chat/next/${encodeURIComponent(requestId)}`,
+    {
+      method: 'POST',
+      body: {},
+    },
+  );
+}
 
-  let data;
+// --------------------------------------------------
+// POBIERANIE KOLEJNEJ PACZKI WYNIKÓW
+// --------------------------------------------------
 
-  try {
-    data = await response.json();
-  } catch (error) {
-    throw new Error('Serwer zwrócił nieprawidłową odpowiedź.');
-  }
+export async function getChatResult(requestId) {
+  return request(
+    `/api/chat/result/${encodeURIComponent(requestId)}`,
+  );
+}
 
-  if (!response.ok) {
-    throw new Error(
-      data.error || 'Nie udało się sprawdzić wyniku Hydrogen.',
-    );
-  }
+// --------------------------------------------------
+// WYSYŁANIE OCENY PRZEPISU
+// --------------------------------------------------
 
-  return data;
+export async function sendRecipeRating({
+  recipe,
+  origin,
+  rating,
+  comment,
+}) {
+  return request('/api/ratings', {
+    method: 'POST',
+    body: {
+      recipe,
+      origin,
+      rating,
+      comment,
+    },
+  });
 }

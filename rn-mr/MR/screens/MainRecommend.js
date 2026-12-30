@@ -21,22 +21,24 @@ function MainRecommend({ products, isLoading }) {
 
   const [isGenerating, setIsGenerating] = useState(false);
   const [error, setError] = useState('');
+  const [hasSearched, setHasSearched] = useState(false);
 
-  // Informacje o odpowiedzi Hydrogen.
+  // Informacje o aktualnym etapie przetwarzania.
   const [isWaitingForHydrogen, setIsWaitingForHydrogen] = useState(false);
   const [hydrogenMessage, setHydrogenMessage] = useState('');
 
-  // Identyfikator ostatniej konwersacji.
+  // Identyfikator konwersacji.
   const [conversationId, setConversationId] = useState(null);
 
-  // Kontrola sprawdzania poprzednich zapytań.
-  const stopPollingRef = useRef(null);
-  const requestSequenceRef = useRef(0);
+  // Kontrola aktualnego zapytania.
+  const cancellationRef = useRef(null);
 
-  // Zatrzymanie sprawdzania Hydrogen po odmontowaniu ekranu.
+  // Zatrzymanie zapytania po odmontowaniu ekranu.
   useEffect(() => {
     return () => {
-      stopPollingRef.current?.();
+      if (cancellationRef.current) {
+        cancellationRef.current.cancelled = true;
+      }
     };
   }, []);
 
@@ -50,24 +52,28 @@ function MainRecommend({ products, isLoading }) {
       return;
     }
 
-    // Zatrzymujemy sprawdzanie poprzedniego zapytania.
-    stopPollingRef.current?.();
-    stopPollingRef.current = null;
+    // Zatrzymujemy poprzednie zapytanie, jeśli jeszcze trwa.
+    if (cancellationRef.current) {
+      cancellationRef.current.cancelled = true;
+    }
 
-    // Nowy identyfikator zapytania w aplikacji.
-    requestSequenceRef.current += 1;
-    const currentRequest = requestSequenceRef.current;
+    const cancellation = {
+      cancelled: false,
+    };
+
+    cancellationRef.current = cancellation;
 
     setIsGenerating(true);
     setError('');
     setRecipes([]);
     setSelectedRecipe(null);
+    setHasSearched(true);
 
     setIsWaitingForHydrogen(false);
     setHydrogenMessage('');
 
     try {
-      // Pobieramy aktualną listę z propsów.
+      // Zamieniamy listę produktów na tablicę.
       const message = products
         .split('\n')
         .map(item => item.trim())
@@ -76,93 +82,100 @@ function MainRecommend({ products, isLoading }) {
       const result = await requestRecipes({
         message,
         conversationId,
+        cancellation,
 
-        // Wywoływane, gdy Hydrogen odpowie później.
-        onHydrogenUpdate: hydrogenResult => {
-          if (currentRequest !== requestSequenceRef.current) {
+        // Wywoływane po otrzymaniu każdej nowej paczki.
+        onUpdate: update => {
+          if (cancellation.cancelled) {
             return;
           }
 
-          console.log('Otrzymano późniejszą odpowiedź Hydrogen.');
-
-          setRecipes(hydrogenResult.recipes);
-
-          if (hydrogenResult.conversationId) {
-            setConversationId(hydrogenResult.conversationId);
-          }
-
-          setHydrogenMessage(
-            'Otrzymano odpowiedź Gemini Hydrogen. Przepisy zostały zaktualizowane.',
-          );
+          // Aktualizujemy całą listę przepisów.
+          // Nie tracimy wcześniejszych paczek.
+          setRecipes(update.recipes);
         },
 
-        // Informacja o zakończeniu sprawdzania.
-        onHydrogenFinished: status => {
-          if (currentRequest !== requestSequenceRef.current) {
+        // Informacje o postępie przetwarzania.
+        onStatus: status => {
+          if (cancellation.cancelled) {
             return;
           }
 
-          setIsWaitingForHydrogen(false);
+          switch (status.type) {
+            case 'started':
+              setHydrogenMessage('Rozpoczęto wyszukiwanie przepisów.');
+              break;
 
-          if (status === 'error') {
-            setHydrogenMessage(
-              'Hydrogen nie zwrócił odpowiedzi. Pozostawiono przepisy z modelu zapasowego.',
-            );
-          } else if (status === 'connection_error') {
-            setHydrogenMessage(
-              'Nie udało się sprawdzić późniejszej odpowiedzi Hydrogen. Pozostawiono przepisy zapasowe.',
-            );
-          } else if (status === 'timeout') {
-            setHydrogenMessage(
-              'Zakończono oczekiwanie na odpowiedź Hydrogen. Pozostawiono przepisy zapasowe.',
-            );
+            case 'processing':
+              setIsWaitingForHydrogen(false);
+              setHydrogenMessage(status.message);
+              break;
+
+            case 'waiting':
+              setIsWaitingForHydrogen(true);
+              setHydrogenMessage(status.message);
+              break;
+
+            case 'hydrogen_completed':
+              setIsWaitingForHydrogen(false);
+              setHydrogenMessage(
+                'Otrzymano odpowiedź Gemini Hydrogen. Dodano kolejne przepisy.',
+              );
+              break;
+
+            case 'hydrogen_error':
+              setIsWaitingForHydrogen(false);
+              setHydrogenMessage(
+                'Hydrogen nie zwrócił odpowiedzi. Pozostałe etapy będą kontynuowane.',
+              );
+              break;
+
+            case 'finished':
+              setIsWaitingForHydrogen(false);
+              setHydrogenMessage(
+                'Zakończono wyszukiwanie przepisów.',
+              );
+              break;
+
+            default:
+              break;
           }
         },
       });
 
-      // Ignorujemy wynik, jeśli zapytanie zostało zastąpione nowszym.
-      if (currentRequest !== requestSequenceRef.current) {
-        result.stopPolling();
+      if (cancellation.cancelled) {
         return;
       }
 
-      // Wyświetlamy pierwszą odpowiedź.
+      // Końcowa lista przepisów.
       setRecipes(result.recipes);
 
       if (result.conversationId) {
         setConversationId(result.conversationId);
       }
 
-      // Informacja o fallbacku.
-      if (result.fallbackReason === 'timeout') {
-        setIsWaitingForHydrogen(result.waitingForHydrogen);
-
-        if (result.waitingForHydrogen) {
-          setHydrogenMessage(
-            'Wyświetlasz przepisy z modelu zapasowego. Oczekuję jeszcze na odpowiedź Gemini Hydrogen...',
-          );
-        } else {
-          setHydrogenMessage(
-            'Hydrogen zakończył działanie błędem. Pozostawiono przepisy z modelu zapasowego.',
-          );
-        }
+      if (result.recipes.length === 0) {
+        setHydrogenMessage(
+          'Nie znaleziono żadnych przepisów dla podanych składników.',
+        );
       }
-
-      // Zapamiętujemy funkcję pozwalającą zatrzymać sprawdzanie.
-      stopPollingRef.current = result.stopPolling;
 
     } catch (err) {
       console.error('Błąd wyszukiwania przepisów:', err);
 
-      if (currentRequest === requestSequenceRef.current) {
+      if (!cancellation.cancelled) {
         setError(
           err.message || 'Wystąpił błąd podczas wyszukiwania przepisów.',
         );
       }
 
     } finally {
-      if (currentRequest === requestSequenceRef.current) {
+      if (!cancellation.cancelled) {
         setIsGenerating(false);
+      }
+
+      if (cancellationRef.current === cancellation) {
+        cancellationRef.current = null;
       }
     }
   };
@@ -188,7 +201,7 @@ function MainRecommend({ products, isLoading }) {
     );
   }
 
-  // Aktualna lista składników do przekazania kartom przepisów.
+  // Lista składników do przekazania kartom przepisów.
   const fridgeProducts = products
     .split('\n')
     .map(item => item.trim())
@@ -264,13 +277,19 @@ function MainRecommend({ products, isLoading }) {
 
             {recipes.map((recipe, index) => (
               <RecipeCard
-                key={index}
+                key={`${recipe.id ?? 'recipe'}-${index}`}
                 recipe={recipe}
                 fridgeProducts={fridgeProducts}
                 onPress={() => setSelectedRecipe(recipe)}
               />
             ))}
           </View>
+        )}
+
+        {hasSearched && recipes.length === 0 && !isGenerating && error === '' && (
+          <Text style={styles.emptyMessage}>
+            Nie udało się znaleźć przepisów.
+          </Text>
         )}
       </ScrollView>
     </View>
@@ -380,6 +399,13 @@ const styles = StyleSheet.create({
 
   recipesContainer: {
     marginTop: 30,
+  },
+
+  emptyMessage: {
+    color: '#666666',
+    fontSize: 14,
+    marginTop: 25,
+    textAlign: 'center',
   },
 });
 

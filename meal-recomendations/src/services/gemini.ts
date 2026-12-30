@@ -1,7 +1,6 @@
 
 import { GoogleGenAI } from '@google/genai'
 import { readFileSync } from 'node:fs'
-import { resolve } from 'node:path'
 
 // Modele
 const PRIMARY_MODEL = 'gemini-4-hydrogen'
@@ -26,73 +25,108 @@ const ai = new GoogleGenAI({
   },
 })
 
-// Instrukcje systemowe
-const instructions = readFileSync(
-  resolve(import.meta.dir, '../../instructions/instructions.txt'),
-  'utf8',
-)
+// --------------------------------------------------
+// TYPY
+// --------------------------------------------------
 
-// Informacje o późniejszym wyniku Hydrogen
-type HydrogenResult = {
-  status: 'pending' | 'completed' | 'error'
-  response?: string
-  conversationId?: string
-  error?: string
+type ParsedModelResult = {
+  response: string
+  recipes: any[]
+  conversationId: string
 }
 
-// Wyniki zapytań oczekujących na Hydrogen
-const pendingRequests = new Map<string, HydrogenResult>()
+type ModelEvent = {
+  source: 'hydrogen' | 'flash-lite'
+  recipes: any[]
+  conversationId?: string
+  hydrogenStatus: 'pending' | 'completed' | 'error'
+  stageFinished: boolean
+  modelError?: string
+}
 
-// Usuwanie starych wyników
-const requestExpiration = new Map<string, ReturnType<typeof setTimeout>>()
+type ModelAttempt =
+  | {
+      type: 'success'
+      result: ParsedModelResult
+    }
+  | {
+      type: 'error'
+      error: any
+    }
 
-function saveRequest(requestId: string, result: HydrogenResult) {
-  pendingRequests.set(requestId, result)
+// --------------------------------------------------
+// ODCZYT ODPOWIEDZI JSON
+// --------------------------------------------------
 
-  const oldTimer = requestExpiration.get(requestId)
+function parseRecipes(response: string): any[] {
+  let cleanResponse = response.trim()
 
-  if (oldTimer) {
-    clearTimeout(oldTimer)
+  // Usuwanie znaczników bloków Markdown,
+  // jeżeli model je dodał.
+  cleanResponse = cleanResponse
+    .replace(/^```(?:json)?\s*/i, '')
+    .replace(/\s*```$/, '')
+    .trim()
+
+  // Próba wyodrębnienia tablicy JSON.
+  // Przydaje się, gdy model doda tekst przed lub za JSON-em.
+  const startIndex = cleanResponse.indexOf('[')
+  const endIndex = cleanResponse.lastIndexOf(']')
+
+  if (startIndex !== -1 && endIndex > startIndex) {
+    cleanResponse = cleanResponse.slice(
+      startIndex,
+      endIndex + 1,
+    )
   }
 
-  const timer = setTimeout(() => {
-    pendingRequests.delete(requestId)
-    requestExpiration.delete(requestId)
-  }, 10 * 60 * 1000)
+  const parsed = JSON.parse(cleanResponse)
 
-  requestExpiration.set(requestId, timer)
+  if (!Array.isArray(parsed)) {
+    throw new Error('Odpowiedź Gemini nie jest tablicą JSON')
+  }
+
+  return parsed
 }
 
-// Wysyłanie zapytania do konkretnego modelu
+// --------------------------------------------------
+// WYSYŁANIE ZAPYTANIA DO KONKRETNEGO MODELU
+// --------------------------------------------------
+
 async function askModel(
   model: string,
   message: string,
+  systemInstruction: string,
   conversationId?: string,
-) {
- try{
-   const interaction = await ai.interactions.create({
-    model,
-    input: message,
-    system_instruction: instructions,
-    ...(conversationId
-      ? { previous_interaction_id: conversationId }
-      : {}),
-  })
+): Promise<ParsedModelResult> {
+  try {
+    const interaction = await ai.interactions.create({
+      model,
+      input: message,
+      system_instruction: systemInstruction,
+      ...(conversationId
+        ? { previous_interaction_id: conversationId }
+        : {}),
+    })
 
-  console.log(`[RESPONSE] Model: ${model}`);
-    console.log(JSON.stringify(interaction, null, 2));
-    console.log(`========== KONIEC: ${model} ==========\n`);
+    console.log(`[RESPONSE] Model: ${model}`)
+    console.log(JSON.stringify(interaction, null, 2))
+    console.log(`========== KONIEC: ${model} ==========\n`)
 
-  if (!interaction.output_text) {
-    throw new Error(`Model ${model} nie zwrócił tekstowej odpowiedzi`)
-  }
+    if (!interaction.output_text) {
+      throw new Error(
+        `Model ${model} nie zwrócił tekstowej odpowiedzi`,
+      )
+    }
 
-  return {
-    response: interaction.output_text,
-    conversationId: interaction.id,
-  }
-}
-catch (error) {
+    const recipes = parseRecipes(interaction.output_text)
+
+    return {
+      response: interaction.output_text,
+      recipes,
+      conversationId: interaction.id,
+    }
+  } catch (error) {
     const errorDetails =
       error instanceof Error
         ? {
@@ -101,149 +135,275 @@ catch (error) {
             stack: error.stack,
             ...Object.fromEntries(Object.entries(error)),
           }
-        : error;
+        : error
 
-    console.error(`[ERROR] Model: ${model}`);
-    console.error(JSON.stringify(errorDetails, null, 2));
-    console.error(`========== KONIEC BŁĘDU: ${model} ==========\n`);
+    console.error(`[ERROR] Model: ${model}`)
+    console.error(JSON.stringify(errorDetails, null, 2))
+    console.error(`========== KONIEC BŁĘDU: ${model} ==========\n`)
 
-    throw error;
+    throw error
   }
 }
 
-// Główna funkcja obsługująca Gemini
-export async function generateGeminiResponse(
+// --------------------------------------------------
+// PRÓBA URUCHOMIENIA HYDROGEN
+// --------------------------------------------------
+
+async function runHydrogen(
   message: string,
-  conversationId: string | undefined,
+  systemInstruction: string,
+  conversationId?: string,
+): Promise<ModelAttempt> {
+  try {
+    console.log(`Uruchamiam ${PRIMARY_MODEL}`)
+
+    const result = await askModel(
+      PRIMARY_MODEL,
+      message,
+      systemInstruction,
+      conversationId,
+    )
+
+    console.log('Hydrogen zwrócił odpowiedź')
+
+    return {
+      type: 'success',
+      result,
+    }
+  } catch (error: any) {
+    console.error(
+      `Błąd Hydrogen: ${error?.message ?? error}`,
+    )
+
+    return {
+      type: 'error',
+      error,
+    }
+  }
+}
+
+// --------------------------------------------------
+// PRÓBA URUCHOMIENIA FLASH LITE
+// --------------------------------------------------
+
+async function runFlashLite(
+  message: string,
+  systemInstruction: string,
+  conversationId?: string,
+): Promise<ModelAttempt> {
+  try {
+    console.log(`Uruchamiam fallback ${FALLBACK_MODEL}`)
+
+    const result = await askModel(
+      FALLBACK_MODEL,
+      message,
+      systemInstruction,
+      conversationId,
+    )
+
+    console.log('Flash Lite zwrócił odpowiedź')
+
+    return {
+      type: 'success',
+      result,
+    }
+  } catch (error: any) {
+    console.error(
+      `Błąd Flash Lite: ${error?.message ?? error}`,
+    )
+
+    return {
+      type: 'error',
+      error,
+    }
+  }
+}
+
+// --------------------------------------------------
+// GŁÓWNA OBSŁUGA ETAPU GEMINI
+// --------------------------------------------------
+
+export async function runHybridStage(
+  message: string,
+  instructionsPath: string,
   requestId: string,
+  onResult: (event: ModelEvent) => void,
+  conversationId?: string,
 ) {
-  console.log(`[${requestId}] Uruchamiam ${PRIMARY_MODEL}`)
-
-  // Rozpoczęcie Hydrogen
-  const hydrogenPromise = askModel(
-    PRIMARY_MODEL,
-    message,
-    conversationId,
+  // Wczytanie instrukcji właściwych dla danego etapu.
+  const systemInstruction = readFileSync(
+    instructionsPath,
+    'utf8',
   )
-    .then((result) => {
-      console.log(`[${requestId}] Hydrogen zwrócił odpowiedź`)
 
-      saveRequest(requestId, {
-        status: 'completed',
-        response: result.response,
-        conversationId: result.conversationId,
-      })
+  console.log(
+    `[${requestId}] Rozpoczynam etap Gemini`,
+  )
 
-      return {
-        type: 'success' as const,
-        result,
-      }
-    })
-    .catch((error) => {
-      console.error(
-        `[${requestId}] Błąd Hydrogen:`,
-        error.message ?? error,
-      )
+  // Hydrogen uruchamia się jako pierwszy.
+  // Wynik jest przechwytywany, aby błąd nie powodował
+  // nieobsłużonego odrzucenia Promise.
+  const hydrogenPromise = runHydrogen(
+  message,
+  systemInstruction,
+  conversationId,
+)
 
-      saveRequest(requestId, {
-        status: 'error',
-        error: error.message ?? 'Nieznany błąd Hydrogen',
-      })
-
-      return {
-        type: 'error' as const,
-        error,
-      }
-    })
-
-  // Odliczanie 30 sekund
+  // Oczekiwanie maksymalnie 30 sekund.
   let timeoutHandle!: ReturnType<typeof setTimeout>
 
-  const timeoutPromise = new Promise<{ type: 'timeout' }>((resolve) => {
+  const timeoutPromise = new Promise<{
+    type: 'timeout'
+  }>((resolve) => {
     timeoutHandle = setTimeout(() => {
-      resolve({ type: 'timeout' })
+      resolve({
+        type: 'timeout',
+      })
     }, HYDROGEN_TIMEOUT)
   })
 
-  // Czekamy na Hydrogen albo upływ 30 sekund
   const firstResult = await Promise.race([
     hydrogenPromise,
     timeoutPromise,
   ])
 
-  clearTimeout(timeoutHandle!)
+  clearTimeout(timeoutHandle)
 
-  // Hydrogen odpowiedział przed upływem 30 sekund
+  // ------------------------------------------------
+  // WARIANT 1: HYDROGEN ODPOWIEDZIAŁ NA CZAS
+  // ------------------------------------------------
+
   if (firstResult.type === 'success') {
-    return {
-      response: firstResult.result.response,
-      conversationId: firstResult.result.conversationId,
-      modelUsed: PRIMARY_MODEL,
-      fallback: false,
-      fallbackReason: null,
-      hydrogenStatus: 'completed',
-      requestId,
-    }
-  }
-
-  // Hydrogen zwrócił błąd
-  if (firstResult.type === 'error') {
-    console.log(`[${requestId}] Uruchamiam fallback po błędzie Hydrogen`)
-
-    const fallbackResult = await askModel(
-      FALLBACK_MODEL,
-      message,
-      conversationId,
+    console.log(
+      `[${requestId}] Hydrogen odpowiedział przed upływem 30 sekund`,
     )
 
-    return {
-      response: fallbackResult.response,
-      conversationId: fallbackResult.conversationId,
-      modelUsed: FALLBACK_MODEL,
-      fallback: true,
-      fallbackReason: 'hydrogen_error',
-      hydrogenStatus: 'error',
-      requestId,
-    }
+    onResult({
+      source: 'hydrogen',
+      recipes: firstResult.result.recipes,
+      conversationId: firstResult.result.conversationId,
+      hydrogenStatus: 'completed',
+      stageFinished: true,
+    })
+
+    return
   }
 
-  // Minęło 30 sekund - uruchamiamy fallback
-  console.log(`[${requestId}] Minęło 30 sekund. Uruchamiam fallback`)
+  // ------------------------------------------------
+  // WARIANT 2: HYDROGEN ZGŁOSIŁ BŁĄD
+  // ------------------------------------------------
 
-  // Hydrogen nadal pracuje w tle.
-  // Jego wynik zostanie zapisany w pendingRequests.
+  if (firstResult.type === 'error') {
+    console.log(
+      `[${requestId}] Hydrogen zgłosił błąd. Uruchamiam Flash Lite`,
+    )
 
-  if (!pendingRequests.has(requestId)) {
-  saveRequest(requestId, {
-    status: 'pending',
-  })
-}
+    const fallbackResult = await runFlashLite(
+  message,
+  systemInstruction,
+  conversationId,
+)
 
-  const fallbackResult = await askModel(
-    FALLBACK_MODEL,
-    message,
-    conversationId,
+    if (fallbackResult.type === 'success') {
+      onResult({
+        source: 'flash-lite',
+        recipes: fallbackResult.result.recipes,
+        conversationId: fallbackResult.result.conversationId,
+        hydrogenStatus: 'error',
+        stageFinished: true,
+        modelError:
+          firstResult.error?.message ??
+          'Hydrogen zgłosił błąd',
+      })
+    } else {
+      onResult({
+        source: 'flash-lite',
+        recipes: [],
+        hydrogenStatus: 'error',
+        stageFinished: true,
+        modelError:
+          fallbackResult.error?.message ??
+          'Hydrogen i Flash Lite zgłosiły błędy',
+      })
+    }
+
+    return
+  }
+
+  // ------------------------------------------------
+  // WARIANT 3: HYDROGEN PRZEKROCZYŁ 30 SEKUND
+  // ------------------------------------------------
+
+  console.log(
+    `[${requestId}] Hydrogen przekroczył 30 sekund. Uruchamiam Flash Lite`,
   )
 
-  // Sprawdzamy, czy Hydrogen zdążył odpowiedzieć
-  // w trakcie generowania odpowiedzi Flash Lite.
-  const hydrogenResult = pendingRequests.get(requestId)
+  // Flash Lite generuje odpowiedź.
+  const fallbackResult = await runFlashLite(
+  message,
+  systemInstruction,
+  conversationId,
+)
 
-  return {
-    response: fallbackResult.response,
-    conversationId: fallbackResult.conversationId,
-    modelUsed: FALLBACK_MODEL,
-    fallback: true,
-    fallbackReason: 'timeout',
-    hydrogenStatus: hydrogenResult?.status ?? 'pending',
-    requestId,
+  // Pierwsza paczka: Flash Lite.
+  // Hydrogen nadal pracuje, więc etap nie jest zakończony.
+  if (fallbackResult.type === 'success') {
+    onResult({
+      source: 'flash-lite',
+      recipes: fallbackResult.result.recipes,
+      conversationId: fallbackResult.result.conversationId,
+      hydrogenStatus: 'pending',
+      stageFinished: false,
+    })
+  } else {
+    // Nawet jeśli Flash Lite zawiedzie,
+    // nadal czekamy na Hydrogen.
+    onResult({
+      source: 'flash-lite',
+      recipes: [],
+      hydrogenStatus: 'pending',
+      stageFinished: false,
+      modelError:
+        fallbackResult.error?.message ??
+        'Flash Lite zgłosił błąd',
+    })
   }
-}
 
-// Sprawdzanie późniejszej odpowiedzi Hydrogen
-export function getHydrogenResult(requestId: string) {
-  return pendingRequests.get(requestId) ?? {
-    status: 'error' as const,
-    error: 'Nie znaleziono zapytania lub wynik wygasł',
+  console.log(
+    `[${requestId}] Paczka Flash Lite została przekazana. Czekam na Hydrogen`,
+  )
+
+  // ------------------------------------------------
+  // OCZEKIWANIE NA PÓŹNIEJSZY WYNIK HYDROGEN
+  // ------------------------------------------------
+
+  const hydrogenResult = await hydrogenPromise
+
+  if (hydrogenResult.type === 'success') {
+    console.log(
+      `[${requestId}] Hydrogen zakończył pracę. Przekazuję drugą paczkę`,
+    )
+
+    onResult({
+      source: 'hydrogen',
+      recipes: hydrogenResult.result.recipes,
+      conversationId: hydrogenResult.result.conversationId,
+      hydrogenStatus: 'completed',
+      stageFinished: true,
+    })
+  } else {
+    console.log(
+      `[${requestId}] Hydrogen zakończył pracę błędem`,
+    )
+
+    onResult({
+      source: 'hydrogen',
+      recipes: [],
+      hydrogenStatus: 'error',
+      stageFinished: true,
+      modelError:
+        hydrogenResult.error?.message ??
+        'Hydrogen zgłosił błąd',
+    })
   }
 }
